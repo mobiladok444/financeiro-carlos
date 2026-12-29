@@ -418,7 +418,8 @@ document.addEventListener('click', e => { const b = e.target.closest('button'); 
 
 // ---------- assinatura: vale até VENCE; cada renovação traz um código com a nova data ----------
 const VENCE = '2099-12-31', GRATIS = 60, PIX = '00020126580014br.gov.bcb.pix01363a2cded0-13aa-4062-8aa0-8d0e67e6fb6b520400005303986540559.905802BR5913ISAAC MOREIRA6006BRASIL62070503***6304D941', CHAVE = '3a2cded0-13aa-4062-8aa0-8d0e67e6fb6b', PUB = [0xb42de10b1bf4ea8619e0a79bce8617df14256c405adcf7226ef8d78469cbe4c9n, 0x657f17d442aac04d1c30fc21267f732b684d4871aaacf64d0c7208f35f3e1c68n];
-const leCodigo = t => { const m = String(t || '').replace(/\s/g, '').match(/^V30\.(\d{4})(\d\d)(\d\d)\.([\w-]{86})$/); return m && EC.confere('R|carlos-martins|3.0|' + m[1] + m[2] + m[3], m[4], PUB) ? `${m[1]}-${m[2]}-${m[3]}` : ''; };
+const PUB2 = [0xa110fbd79ce0a4ee76381e16d9c9f11093c69a81410fb284000f8d21ca440845n, 0xb14c8b3e6c566c34cdc7dc80758f88ddbb29de541aa786eed5f68c3e8d7e15c4n];
+const leCodigo = t => { const m = String(t || '').replace(/\s/g, '').match(/^V30\.(\d{4})(\d\d)(\d\d)\.([\w-]{86})$/); return m && [PUB, PUB2].some(c => EC.confere('R|carlos-martins|3.0|' + m[1] + m[2] + m[3], m[4], c)) ? `${m[1]}-${m[2]}-${m[3]}` : ''; };
 let venceEm = VENCE, teste = true, assinRef = null, assinPronta = false;
 const lsG = k => { try { return localStorage.getItem('carlos-martins-30-' + k) || ''; } catch (e) { return ''; } }, lsP = (k, v) => { try { localStorage.setItem('carlos-martins-30-' + k, v); } catch (e) { } };
 const maisDias = (d, n) => { const x = new Date(d + 'T12:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + p2(x.getMonth() + 1) + '-' + p2(x.getDate()); };
